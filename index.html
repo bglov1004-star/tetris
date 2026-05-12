@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- ── App Bar ── -->
+<header class="app-bar">
+  <span class="app-bar-brand">TETRIS</span>
+  <button class="icon-btn" id="themeToggle" aria-label="테마 전환">
+    <span class="material-icons-round theme-icon-dark">dark_mode</span>
+    <span class="material-icons-round theme-icon-light">light_mode</span>
+  </button>
+</header>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Classic Puzzle Game</p>
+      <h1 class="hero-title">TETRIS</h1>
+      <p class="hero-sub">블록을 쌓고 가로줄을 완성해 점수를 올리는<br>클래식 퍼즐 게임의 재미를 즐겨보세요.</p>
+      <a href="game.html" class="btn-fab">
+        <span class="material-icons-round">play_arrow</span>
+        게임 시작
+      </a>
+    </div>
+    <div class="hero-canvas-wrap">
+      <canvas id="preview" width="150" height="300"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ── 게임 소개 ── -->
+<main>
+  <section class="content-section">
+    <div class="section-header">
+      <span class="material-icons-round section-icon">info</span>
+      <h2>게임 소개</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="material-icons-round feature-icon">grid_on</span>
+        <h3>7종 테트로미노</h3>
+        <p>I, O, T, S, Z, J, L — 다양한 모양의 블록이 무작위로 쏟아집니다.</p>
+      </div>
+      <div class="feature-card">
+        <span class="material-icons-round feature-icon">emoji_events</span>
+        <h3>점수 시스템</h3>
+        <p>한 번에 더 많은 줄을 지울수록 더 큰 점수. 레벨이 오를수록 배율 증가.</p>
+      </div>
+      <div class="feature-card">
+        <span class="material-icons-round feature-icon">speed</span>
+        <h3>레벨 가속</h3>
+        <p>10줄마다 레벨 UP. 레벨 10에서는 눈 깜짝할 사이에 블록이 떨어집니다.</p>
+      </div>
+      <div class="feature-card">
+        <span class="material-icons-round feature-icon">blur_on</span>
+        <h3>고스트 피스</h3>
+        <p>블록이 떨어질 위치를 반투명하게 미리 표시해 정확한 조작을 돕습니다.</p>
+      </div>
+      <div class="feature-card">
+        <span class="material-icons-round feature-icon">music_note</span>
+        <h3>배경음악</h3>
+        <p>경쾌한 치프튠 BGM과 함께. 헤더 버튼으로 언제든 켜고 끌 수 있습니다.</p>
+      </div>
+      <div class="feature-card">
+        <span class="material-icons-round feature-icon">dark_mode</span>
+        <h3>다크 모드</h3>
+        <p>라이트 / 다크 테마를 자유롭게 전환. 선택 사항이 자동으로 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 게임 방법 ── -->
+  <section class="content-section">
+    <div class="section-header">
+      <span class="material-icons-round section-icon">sports_esports</span>
+      <h2>게임 방법</h2>
+    </div>
+    <div class="controls-grid">
+      <div class="control-row">
+        <div class="key-group">
+          <kbd>←</kbd><kbd>→</kbd>
+        </div>
+        <div class="control-desc">블록 좌우 이동</div>
+      </div>
+      <div class="control-row">
+        <div class="key-group"><kbd>↑</kbd></div>
+        <div class="control-desc">블록 회전 (벽 킥 지원)</div>
+      </div>
+      <div class="control-row">
+        <div class="key-group"><kbd>↓</kbd></div>
+        <div class="control-desc">빠른 낙하 &nbsp;+1점/칸</div>
+      </div>
+      <div class="control-row">
+        <div class="key-group"><kbd class="key-wide">Space</kbd></div>
+        <div class="control-desc">즉시 낙하 — Hard Drop &nbsp;+2점/칸</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 점수 체계 ── -->
+  <section class="content-section">
+    <div class="section-header">
+      <span class="material-icons-round section-icon">leaderboard</span>
+      <h2>점수 체계</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>클리어</th>
+            <th>기본 점수</th>
+            <th>팁</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1줄 Single</td><td class="pts">100 × 레벨</td><td>—</td></tr>
+          <tr><td>2줄 Double</td><td class="pts">300 × 레벨</td><td>—</td></tr>
+          <tr><td>3줄 Triple</td><td class="pts">500 × 레벨</td><td>—</td></tr>
+          <tr><td>4줄 Tetris!</td><td class="pts">800 × 레벨</td><td>한 번에 노리세요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Bottom CTA ── -->
+  <div class="cta-bottom">
+    <p class="cta-msg">준비됐나요? 지금 바로 도전해보세요.</p>
+    <a href="game.html" class="btn-fab btn-fab-large">
+      <span class="material-icons-round">play_arrow</span>
+      게임 시작
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 bglov — KOSA Vibecoding 과정</span>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>

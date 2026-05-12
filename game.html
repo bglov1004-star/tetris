@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris — Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<!-- ── App Bar ── -->
+<header class="app-bar">
+  <a href="index.html" class="icon-btn" aria-label="랜딩페이지로">
+    <span class="material-icons-round">arrow_back</span>
+  </a>
+  <span class="app-bar-title">TETRIS</span>
+  <div class="app-bar-actions">
+    <button class="icon-btn" id="musicBtn" aria-label="음악 켜기/끄기">
+      <span class="material-icons-round music-on-icon">music_note</span>
+      <span class="material-icons-round music-off-icon">music_off</span>
+    </button>
+    <button class="icon-btn" id="themeToggle" aria-label="테마 전환">
+      <span class="material-icons-round theme-icon-dark">dark_mode</span>
+      <span class="material-icons-round theme-icon-light">light_mode</span>
+    </button>
+  </div>
+</header>
+
+<!-- ── Game layout ── -->
+<main class="game-main">
+  <canvas id="board" width="300" height="600"></canvas>
+
+  <aside class="game-aside">
+    <!-- Stats row -->
+    <div class="stats-group">
+      <div class="stat-card">
+        <div class="stat-label">Score</div>
+        <div class="stat-value" id="scoreVal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Level</div>
+        <div class="stat-value" id="levelVal">1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lines</div>
+        <div class="stat-value" id="linesVal">0</div>
+      </div>
+    </div>
+
+    <!-- Next + Controls -->
+    <div class="preview-group">
+      <div class="next-card">
+        <div class="card-label">Next</div>
+        <canvas id="next" width="120" height="120"></canvas>
+      </div>
+      <div class="controls-card">
+        <div class="card-label">Controls</div>
+        <div class="ctrl-list">
+          <span class="ctrl-key">←→</span><span class="ctrl-desc">이동</span>
+          <span class="ctrl-key">↑</span><span class="ctrl-desc">회전</span>
+          <span class="ctrl-key">↓</span><span class="ctrl-desc">낙하</span>
+          <span class="ctrl-key">Spc</span><span class="ctrl-desc">즉시</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-restart" id="restartBtn">
+      <span class="material-icons-round">refresh</span>
+      새 게임
+    </button>
+  </aside>
+</main>
+
+<!-- ── Game Over overlay ── -->
+<div id="overlay">
+  <div class="overlay-box">
+    <span class="material-icons-round overlay-icon">sentiment_dissatisfied</span>
+    <h2>Game Over</h2>
+    <p>최종 점수</p>
+    <div class="final-score" id="finalScore">0</div>
+    <div class="overlay-actions">
+      <button class="btn-restart" id="overlayRestartBtn">
+        <span class="material-icons-round">refresh</span>
+        다시 하기
+      </button>
+      <a href="index.html" class="btn-outline">
+        <span class="material-icons-round">home</span>
+        메인으로
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
